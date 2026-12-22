@@ -66,7 +66,10 @@ const refreshToken = catchAsync(async (req: Request, res: Response) => {
 });
 
 const logout = catchAsync(async (req: Request, res: Response) => {
-	const token = getCookieToken(req, "refreshToken");
+	const cookieToken = getCookieToken(req, "refreshToken");
+	const bodyToken = (req.body as { refreshToken?: string } | undefined)
+		?.refreshToken;
+	const token = cookieToken ?? bodyToken;
 
 	await authService.logout(token);
 	clearAuthCookies(res);

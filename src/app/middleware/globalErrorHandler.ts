@@ -66,8 +66,13 @@ export const globalErrorHandler = (
 				message = "Invalid relation reference";
 				errorSources = [{ path: "database", message }];
 			} else {
-				message = err.message || message;
-				errorSources = [{ path: "", message }];
+				if (config.env === "production") {
+					message = "Internal Server Error";
+					errorSources = [{ path: "", message }];
+				} else {
+					message = err.message || message;
+					errorSources = [{ path: "", message }];
+				}
 			}
 		}
 	} else {

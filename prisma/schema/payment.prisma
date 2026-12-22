@@ -1,20 +1,35 @@
-// Manual payment recording (cash, bank transfer, mobile banking).
-// idempotencyKey guards duplicate request retries; amount must not exceed the
-// invoice outstanding balance (service check inside transaction).
+// Payments are either recorded manually (cash, bank transfer, mobile banking)
+// or processed through Stripe Checkout. Stripe payment rows start as PENDING and
+// are settled by the Stripe webhook. Refunds are tracked on the payment row and
+// reduce the invoice paidAmount. idempotencyKey guards duplicate request retries.
 model Payment {
-  id             String        @id @default(uuid())
-  invoiceId      String
-  amount         Decimal       @db.Decimal(12, 2)
-  method         PaymentMethod
-  reference      String?       @db.VarChar(255)
-  notes          String?       @db.Text
-  idempotencyKey String?       @unique @db.VarChar(255)
-  recordedById   String
-  paidAt         DateTime      @default(now()) @db.Timestamptz(3)
-  createdAt      DateTime      @default(now()) @db.Timestamptz(3)
+  id                      String        @id @default(uuid())
+  invoiceId               String
+  amount                  Decimal       @db.Decimal(12, 2)
+  currency                String        @default("usd") @db.VarChar(10)
+  method                  PaymentMethod
+  status                  PaymentStatus @default(SUCCEEDED)
+  reference               String?       @db.VarChar(255)
+  notes                   String?       @db.Text
+  idempotencyKey          String?       @unique @db.VarChar(255)
+  stripePaymentIntentId   String?       @unique @db.VarChar(255)
+  stripeCheckoutSessionId String?       @unique @db.VarChar(255)
+  stripeCheckoutUrl       String?       @db.Text
+  stripeChargeId          String?       @unique @db.VarChar(255)
+  stripeRefundId          String?       @unique @db.VarChar(255)
+  refundedAmount          Decimal       @default(0) @db.Decimal(12, 2)
+  failureReason           String?       @db.Text
+  recordedById            String
+  paidAt                  DateTime      @default(now()) @db.Timestamptz(3)
+  refundedAt              DateTime?     @db.Timestamptz(3)
+  createdAt               DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt               DateTime      @updatedAt @db.Timestamptz(3)
 
   invoice    Invoice @relation(fields: [invoiceId], references: [id], onDelete: Restrict)
   recordedBy User    @relation(fields: [recordedById], references: [id], onDelete: Restrict)
 
   @@index([invoiceId])
+  @@index([invoiceId, status])
+  @@index([status])
+  @@index([method])
 }

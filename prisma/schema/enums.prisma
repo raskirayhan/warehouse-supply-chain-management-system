@@ -81,6 +81,7 @@ enum SalesOrderStatus {
 
 // PACKED -> DISPATCHED -> IN_TRANSIT -> OUT_FOR_DELIVERY -> DELIVERED
 // OUT_FOR_DELIVERY -> FAILED -> DISPATCHED (rescheduled) or RETURNED
+// CANCELLED is used when an order is cancelled before dispatch.
 enum ShipmentStatus {
   PACKED
   DISPATCHED
@@ -89,6 +90,7 @@ enum ShipmentStatus {
   DELIVERED
   FAILED
   RETURNED
+  CANCELLED
 }
 
 enum ProofType {
@@ -107,6 +109,15 @@ enum PaymentMethod {
   CASH
   BANK_TRANSFER
   MOBILE_BANKING
+  STRIPE
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  PARTIALLY_REFUNDED
+  REFUNDED
 }
 
 enum NotificationType {

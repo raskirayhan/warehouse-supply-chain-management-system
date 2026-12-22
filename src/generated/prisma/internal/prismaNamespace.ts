@@ -2801,13 +2801,24 @@ export const PaymentScalarFieldEnum = {
   id: 'id',
   invoiceId: 'invoiceId',
   amount: 'amount',
+  currency: 'currency',
   method: 'method',
+  status: 'status',
   reference: 'reference',
   notes: 'notes',
   idempotencyKey: 'idempotencyKey',
+  stripePaymentIntentId: 'stripePaymentIntentId',
+  stripeCheckoutSessionId: 'stripeCheckoutSessionId',
+  stripeCheckoutUrl: 'stripeCheckoutUrl',
+  stripeChargeId: 'stripeChargeId',
+  stripeRefundId: 'stripeRefundId',
+  refundedAmount: 'refundedAmount',
+  failureReason: 'failureReason',
   recordedById: 'recordedById',
   paidAt: 'paidAt',
-  createdAt: 'createdAt'
+  refundedAt: 'refundedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
@@ -3329,6 +3340,20 @@ export type EnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
  * Reference to a field of type 'PaymentMethod[]'
  */
 export type ListEnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethod[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PaymentStatus'
+ */
+export type EnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'PaymentStatus[]'
+ */
+export type ListEnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus[]'>
     
 
 

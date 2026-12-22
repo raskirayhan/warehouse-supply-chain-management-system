@@ -6,6 +6,11 @@ type MailOptions = {
 	subject: string;
 	text: string;
 	html?: string;
+	attachments?: Array<{
+		filename: string;
+		content: Buffer;
+		contentType?: string;
+	}>;
 };
 
 let transporter: nodemailer.Transporter | null = null;
@@ -46,6 +51,7 @@ export const sendEmail = async (options: MailOptions) => {
 			subject: options.subject,
 			text: options.text,
 			html: options.html,
+			attachments: options.attachments,
 		});
 	} catch (error) {
 		console.error("Failed to send email:", error);

@@ -22,6 +22,7 @@ if (isConfigured()) {
 export const uploadImageBuffer = async (
 	buffer: Buffer,
 	mimeType: string,
+	folder = "stockflow/profiles",
 ): Promise<string> => {
 	if (!isConfigured()) {
 		throw new AppError(
@@ -34,7 +35,7 @@ export const uploadImageBuffer = async (
 
 	const result = await cloudinary.uploader.upload(dataUri, {
 		resource_type: "image",
-		folder: "stockflow/profiles",
+		folder,
 	});
 
 	return result.secure_url;

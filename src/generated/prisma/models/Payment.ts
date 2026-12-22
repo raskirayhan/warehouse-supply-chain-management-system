@@ -28,98 +28,168 @@ export type AggregatePayment = {
 
 export type PaymentAvgAggregateOutputType = {
   amount: runtime.Decimal | null
+  refundedAmount: runtime.Decimal | null
 }
 
 export type PaymentSumAggregateOutputType = {
   amount: runtime.Decimal | null
+  refundedAmount: runtime.Decimal | null
 }
 
 export type PaymentMinAggregateOutputType = {
   id: string | null
   invoiceId: string | null
   amount: runtime.Decimal | null
+  currency: string | null
   method: $Enums.PaymentMethod | null
+  status: $Enums.PaymentStatus | null
   reference: string | null
   notes: string | null
   idempotencyKey: string | null
+  stripePaymentIntentId: string | null
+  stripeCheckoutSessionId: string | null
+  stripeCheckoutUrl: string | null
+  stripeChargeId: string | null
+  stripeRefundId: string | null
+  refundedAmount: runtime.Decimal | null
+  failureReason: string | null
   recordedById: string | null
   paidAt: Date | null
+  refundedAt: Date | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type PaymentMaxAggregateOutputType = {
   id: string | null
   invoiceId: string | null
   amount: runtime.Decimal | null
+  currency: string | null
   method: $Enums.PaymentMethod | null
+  status: $Enums.PaymentStatus | null
   reference: string | null
   notes: string | null
   idempotencyKey: string | null
+  stripePaymentIntentId: string | null
+  stripeCheckoutSessionId: string | null
+  stripeCheckoutUrl: string | null
+  stripeChargeId: string | null
+  stripeRefundId: string | null
+  refundedAmount: runtime.Decimal | null
+  failureReason: string | null
   recordedById: string | null
   paidAt: Date | null
+  refundedAt: Date | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type PaymentCountAggregateOutputType = {
   id: number
   invoiceId: number
   amount: number
+  currency: number
   method: number
+  status: number
   reference: number
   notes: number
   idempotencyKey: number
+  stripePaymentIntentId: number
+  stripeCheckoutSessionId: number
+  stripeCheckoutUrl: number
+  stripeChargeId: number
+  stripeRefundId: number
+  refundedAmount: number
+  failureReason: number
   recordedById: number
   paidAt: number
+  refundedAt: number
   createdAt: number
+  updatedAt: number
   _all: number
 }
 
 
 export type PaymentAvgAggregateInputType = {
   amount?: true
+  refundedAmount?: true
 }
 
 export type PaymentSumAggregateInputType = {
   amount?: true
+  refundedAmount?: true
 }
 
 export type PaymentMinAggregateInputType = {
   id?: true
   invoiceId?: true
   amount?: true
+  currency?: true
   method?: true
+  status?: true
   reference?: true
   notes?: true
   idempotencyKey?: true
+  stripePaymentIntentId?: true
+  stripeCheckoutSessionId?: true
+  stripeCheckoutUrl?: true
+  stripeChargeId?: true
+  stripeRefundId?: true
+  refundedAmount?: true
+  failureReason?: true
   recordedById?: true
   paidAt?: true
+  refundedAt?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type PaymentMaxAggregateInputType = {
   id?: true
   invoiceId?: true
   amount?: true
+  currency?: true
   method?: true
+  status?: true
   reference?: true
   notes?: true
   idempotencyKey?: true
+  stripePaymentIntentId?: true
+  stripeCheckoutSessionId?: true
+  stripeCheckoutUrl?: true
+  stripeChargeId?: true
+  stripeRefundId?: true
+  refundedAmount?: true
+  failureReason?: true
   recordedById?: true
   paidAt?: true
+  refundedAt?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type PaymentCountAggregateInputType = {
   id?: true
   invoiceId?: true
   amount?: true
+  currency?: true
   method?: true
+  status?: true
   reference?: true
   notes?: true
   idempotencyKey?: true
+  stripePaymentIntentId?: true
+  stripeCheckoutSessionId?: true
+  stripeCheckoutUrl?: true
+  stripeChargeId?: true
+  stripeRefundId?: true
+  refundedAmount?: true
+  failureReason?: true
   recordedById?: true
   paidAt?: true
+  refundedAt?: true
   createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -213,13 +283,24 @@ export type PaymentGroupByOutputType = {
   id: string
   invoiceId: string
   amount: runtime.Decimal
+  currency: string
   method: $Enums.PaymentMethod
+  status: $Enums.PaymentStatus
   reference: string | null
   notes: string | null
   idempotencyKey: string | null
+  stripePaymentIntentId: string | null
+  stripeCheckoutSessionId: string | null
+  stripeCheckoutUrl: string | null
+  stripeChargeId: string | null
+  stripeRefundId: string | null
+  refundedAmount: runtime.Decimal
+  failureReason: string | null
   recordedById: string
   paidAt: Date
+  refundedAt: Date | null
   createdAt: Date
+  updatedAt: Date
   _count: PaymentCountAggregateOutputType | null
   _avg: PaymentAvgAggregateOutputType | null
   _sum: PaymentSumAggregateOutputType | null
@@ -249,13 +330,24 @@ export type PaymentWhereInput = {
   id?: Prisma.StringFilter<"Payment"> | string
   invoiceId?: Prisma.StringFilter<"Payment"> | string
   amount?: Prisma.DecimalFilter<"Payment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFilter<"Payment"> | string
   method?: Prisma.EnumPaymentMethodFilter<"Payment"> | $Enums.PaymentMethod
+  status?: Prisma.EnumPaymentStatusFilter<"Payment"> | $Enums.PaymentStatus
   reference?: Prisma.StringNullableFilter<"Payment"> | string | null
   notes?: Prisma.StringNullableFilter<"Payment"> | string | null
   idempotencyKey?: Prisma.StringNullableFilter<"Payment"> | string | null
+  stripePaymentIntentId?: Prisma.StringNullableFilter<"Payment"> | string | null
+  stripeCheckoutSessionId?: Prisma.StringNullableFilter<"Payment"> | string | null
+  stripeCheckoutUrl?: Prisma.StringNullableFilter<"Payment"> | string | null
+  stripeChargeId?: Prisma.StringNullableFilter<"Payment"> | string | null
+  stripeRefundId?: Prisma.StringNullableFilter<"Payment"> | string | null
+  refundedAmount?: Prisma.DecimalFilter<"Payment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: Prisma.StringNullableFilter<"Payment"> | string | null
   recordedById?: Prisma.StringFilter<"Payment"> | string
   paidAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
+  refundedAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
   invoice?: Prisma.XOR<Prisma.InvoiceScalarRelationFilter, Prisma.InvoiceWhereInput>
   recordedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
@@ -264,13 +356,24 @@ export type PaymentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   invoiceId?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   method?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   reference?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripePaymentIntentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripeCheckoutSessionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripeCheckoutUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripeChargeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripeRefundId?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundedAmount?: Prisma.SortOrder
+  failureReason?: Prisma.SortOrderInput | Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
+  refundedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   invoice?: Prisma.InvoiceOrderByWithRelationInput
   recordedBy?: Prisma.UserOrderByWithRelationInput
 }
@@ -278,32 +381,54 @@ export type PaymentOrderByWithRelationInput = {
 export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   idempotencyKey?: string
+  stripePaymentIntentId?: string
+  stripeCheckoutSessionId?: string
+  stripeChargeId?: string
+  stripeRefundId?: string
   AND?: Prisma.PaymentWhereInput | Prisma.PaymentWhereInput[]
   OR?: Prisma.PaymentWhereInput[]
   NOT?: Prisma.PaymentWhereInput | Prisma.PaymentWhereInput[]
   invoiceId?: Prisma.StringFilter<"Payment"> | string
   amount?: Prisma.DecimalFilter<"Payment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFilter<"Payment"> | string
   method?: Prisma.EnumPaymentMethodFilter<"Payment"> | $Enums.PaymentMethod
+  status?: Prisma.EnumPaymentStatusFilter<"Payment"> | $Enums.PaymentStatus
   reference?: Prisma.StringNullableFilter<"Payment"> | string | null
   notes?: Prisma.StringNullableFilter<"Payment"> | string | null
+  stripeCheckoutUrl?: Prisma.StringNullableFilter<"Payment"> | string | null
+  refundedAmount?: Prisma.DecimalFilter<"Payment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: Prisma.StringNullableFilter<"Payment"> | string | null
   recordedById?: Prisma.StringFilter<"Payment"> | string
   paidAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
+  refundedAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
   invoice?: Prisma.XOR<Prisma.InvoiceScalarRelationFilter, Prisma.InvoiceWhereInput>
   recordedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "id" | "idempotencyKey">
+}, "id" | "idempotencyKey" | "stripePaymentIntentId" | "stripeCheckoutSessionId" | "stripeChargeId" | "stripeRefundId">
 
 export type PaymentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   invoiceId?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   method?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   reference?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripePaymentIntentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripeCheckoutSessionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripeCheckoutUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripeChargeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripeRefundId?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundedAmount?: Prisma.SortOrder
+  failureReason?: Prisma.SortOrderInput | Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
+  refundedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.PaymentCountOrderByAggregateInput
   _avg?: Prisma.PaymentAvgOrderByAggregateInput
   _max?: Prisma.PaymentMaxOrderByAggregateInput
@@ -318,24 +443,46 @@ export type PaymentScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Payment"> | string
   invoiceId?: Prisma.StringWithAggregatesFilter<"Payment"> | string
   amount?: Prisma.DecimalWithAggregatesFilter<"Payment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringWithAggregatesFilter<"Payment"> | string
   method?: Prisma.EnumPaymentMethodWithAggregatesFilter<"Payment"> | $Enums.PaymentMethod
+  status?: Prisma.EnumPaymentStatusWithAggregatesFilter<"Payment"> | $Enums.PaymentStatus
   reference?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
   idempotencyKey?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
+  stripePaymentIntentId?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
+  stripeCheckoutSessionId?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
+  stripeCheckoutUrl?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
+  stripeChargeId?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
+  stripeRefundId?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
+  refundedAmount?: Prisma.DecimalWithAggregatesFilter<"Payment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
   recordedById?: Prisma.StringWithAggregatesFilter<"Payment"> | string
   paidAt?: Prisma.DateTimeWithAggregatesFilter<"Payment"> | Date | string
+  refundedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Payment"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Payment"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Payment"> | Date | string
 }
 
 export type PaymentCreateInput = {
   id?: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
   method: $Enums.PaymentMethod
+  status?: $Enums.PaymentStatus
   reference?: string | null
   notes?: string | null
   idempotencyKey?: string | null
+  stripePaymentIntentId?: string | null
+  stripeCheckoutSessionId?: string | null
+  stripeCheckoutUrl?: string | null
+  stripeChargeId?: string | null
+  stripeRefundId?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: string | null
   paidAt?: Date | string
+  refundedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   invoice: Prisma.InvoiceCreateNestedOneWithoutPaymentsInput
   recordedBy: Prisma.UserCreateNestedOneWithoutRecordedPaymentsInput
 }
@@ -344,24 +491,46 @@ export type PaymentUncheckedCreateInput = {
   id?: string
   invoiceId: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
   method: $Enums.PaymentMethod
+  status?: $Enums.PaymentStatus
   reference?: string | null
   notes?: string | null
   idempotencyKey?: string | null
+  stripePaymentIntentId?: string | null
+  stripeCheckoutSessionId?: string | null
+  stripeCheckoutUrl?: string | null
+  stripeChargeId?: string | null
+  stripeRefundId?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: string | null
   recordedById: string
   paidAt?: Date | string
+  refundedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type PaymentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeChargeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invoice?: Prisma.InvoiceUpdateOneRequiredWithoutPaymentsNestedInput
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutRecordedPaymentsNestedInput
 }
@@ -370,50 +539,94 @@ export type PaymentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceId?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeChargeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PaymentCreateManyInput = {
   id?: string
   invoiceId: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
   method: $Enums.PaymentMethod
+  status?: $Enums.PaymentStatus
   reference?: string | null
   notes?: string | null
   idempotencyKey?: string | null
+  stripePaymentIntentId?: string | null
+  stripeCheckoutSessionId?: string | null
+  stripeCheckoutUrl?: string | null
+  stripeChargeId?: string | null
+  stripeRefundId?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: string | null
   recordedById: string
   paidAt?: Date | string
+  refundedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type PaymentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeChargeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PaymentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceId?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeChargeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PaymentListRelationFilter = {
@@ -430,47 +643,82 @@ export type PaymentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   invoiceId?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   method?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   reference?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
+  stripePaymentIntentId?: Prisma.SortOrder
+  stripeCheckoutSessionId?: Prisma.SortOrder
+  stripeCheckoutUrl?: Prisma.SortOrder
+  stripeChargeId?: Prisma.SortOrder
+  stripeRefundId?: Prisma.SortOrder
+  refundedAmount?: Prisma.SortOrder
+  failureReason?: Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
+  refundedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type PaymentAvgOrderByAggregateInput = {
   amount?: Prisma.SortOrder
+  refundedAmount?: Prisma.SortOrder
 }
 
 export type PaymentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   invoiceId?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   method?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   reference?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
+  stripePaymentIntentId?: Prisma.SortOrder
+  stripeCheckoutSessionId?: Prisma.SortOrder
+  stripeCheckoutUrl?: Prisma.SortOrder
+  stripeChargeId?: Prisma.SortOrder
+  stripeRefundId?: Prisma.SortOrder
+  refundedAmount?: Prisma.SortOrder
+  failureReason?: Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
+  refundedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type PaymentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   invoiceId?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   method?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   reference?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
+  stripePaymentIntentId?: Prisma.SortOrder
+  stripeCheckoutSessionId?: Prisma.SortOrder
+  stripeCheckoutUrl?: Prisma.SortOrder
+  stripeChargeId?: Prisma.SortOrder
+  stripeRefundId?: Prisma.SortOrder
+  refundedAmount?: Prisma.SortOrder
+  failureReason?: Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
+  refundedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type PaymentSumOrderByAggregateInput = {
   amount?: Prisma.SortOrder
+  refundedAmount?: Prisma.SortOrder
 }
 
 export type PaymentCreateNestedManyWithoutInvoiceInput = {
@@ -519,6 +767,10 @@ export type EnumPaymentMethodFieldUpdateOperationsInput = {
   set?: $Enums.PaymentMethod
 }
 
+export type EnumPaymentStatusFieldUpdateOperationsInput = {
+  set?: $Enums.PaymentStatus
+}
+
 export type PaymentCreateNestedManyWithoutRecordedByInput = {
   create?: Prisma.XOR<Prisma.PaymentCreateWithoutRecordedByInput, Prisma.PaymentUncheckedCreateWithoutRecordedByInput> | Prisma.PaymentCreateWithoutRecordedByInput[] | Prisma.PaymentUncheckedCreateWithoutRecordedByInput[]
   connectOrCreate?: Prisma.PaymentCreateOrConnectWithoutRecordedByInput | Prisma.PaymentCreateOrConnectWithoutRecordedByInput[]
@@ -564,25 +816,47 @@ export type PaymentUncheckedUpdateManyWithoutRecordedByNestedInput = {
 export type PaymentCreateWithoutInvoiceInput = {
   id?: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
   method: $Enums.PaymentMethod
+  status?: $Enums.PaymentStatus
   reference?: string | null
   notes?: string | null
   idempotencyKey?: string | null
+  stripePaymentIntentId?: string | null
+  stripeCheckoutSessionId?: string | null
+  stripeCheckoutUrl?: string | null
+  stripeChargeId?: string | null
+  stripeRefundId?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: string | null
   paidAt?: Date | string
+  refundedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   recordedBy: Prisma.UserCreateNestedOneWithoutRecordedPaymentsInput
 }
 
 export type PaymentUncheckedCreateWithoutInvoiceInput = {
   id?: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
   method: $Enums.PaymentMethod
+  status?: $Enums.PaymentStatus
   reference?: string | null
   notes?: string | null
   idempotencyKey?: string | null
+  stripePaymentIntentId?: string | null
+  stripeCheckoutSessionId?: string | null
+  stripeCheckoutUrl?: string | null
+  stripeChargeId?: string | null
+  stripeRefundId?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: string | null
   recordedById: string
   paidAt?: Date | string
+  refundedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type PaymentCreateOrConnectWithoutInvoiceInput = {
@@ -618,24 +892,46 @@ export type PaymentScalarWhereInput = {
   id?: Prisma.StringFilter<"Payment"> | string
   invoiceId?: Prisma.StringFilter<"Payment"> | string
   amount?: Prisma.DecimalFilter<"Payment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFilter<"Payment"> | string
   method?: Prisma.EnumPaymentMethodFilter<"Payment"> | $Enums.PaymentMethod
+  status?: Prisma.EnumPaymentStatusFilter<"Payment"> | $Enums.PaymentStatus
   reference?: Prisma.StringNullableFilter<"Payment"> | string | null
   notes?: Prisma.StringNullableFilter<"Payment"> | string | null
   idempotencyKey?: Prisma.StringNullableFilter<"Payment"> | string | null
+  stripePaymentIntentId?: Prisma.StringNullableFilter<"Payment"> | string | null
+  stripeCheckoutSessionId?: Prisma.StringNullableFilter<"Payment"> | string | null
+  stripeCheckoutUrl?: Prisma.StringNullableFilter<"Payment"> | string | null
+  stripeChargeId?: Prisma.StringNullableFilter<"Payment"> | string | null
+  stripeRefundId?: Prisma.StringNullableFilter<"Payment"> | string | null
+  refundedAmount?: Prisma.DecimalFilter<"Payment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: Prisma.StringNullableFilter<"Payment"> | string | null
   recordedById?: Prisma.StringFilter<"Payment"> | string
   paidAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
+  refundedAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
 }
 
 export type PaymentCreateWithoutRecordedByInput = {
   id?: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
   method: $Enums.PaymentMethod
+  status?: $Enums.PaymentStatus
   reference?: string | null
   notes?: string | null
   idempotencyKey?: string | null
+  stripePaymentIntentId?: string | null
+  stripeCheckoutSessionId?: string | null
+  stripeCheckoutUrl?: string | null
+  stripeChargeId?: string | null
+  stripeRefundId?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: string | null
   paidAt?: Date | string
+  refundedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
   invoice: Prisma.InvoiceCreateNestedOneWithoutPaymentsInput
 }
 
@@ -643,12 +939,23 @@ export type PaymentUncheckedCreateWithoutRecordedByInput = {
   id?: string
   invoiceId: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
   method: $Enums.PaymentMethod
+  status?: $Enums.PaymentStatus
   reference?: string | null
   notes?: string | null
   idempotencyKey?: string | null
+  stripePaymentIntentId?: string | null
+  stripeCheckoutSessionId?: string | null
+  stripeCheckoutUrl?: string | null
+  stripeChargeId?: string | null
+  stripeRefundId?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: string | null
   paidAt?: Date | string
+  refundedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type PaymentCreateOrConnectWithoutRecordedByInput = {
@@ -680,72 +987,138 @@ export type PaymentUpdateManyWithWhereWithoutRecordedByInput = {
 export type PaymentCreateManyInvoiceInput = {
   id?: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
   method: $Enums.PaymentMethod
+  status?: $Enums.PaymentStatus
   reference?: string | null
   notes?: string | null
   idempotencyKey?: string | null
+  stripePaymentIntentId?: string | null
+  stripeCheckoutSessionId?: string | null
+  stripeCheckoutUrl?: string | null
+  stripeChargeId?: string | null
+  stripeRefundId?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: string | null
   recordedById: string
   paidAt?: Date | string
+  refundedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type PaymentUpdateWithoutInvoiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeChargeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutRecordedPaymentsNestedInput
 }
 
 export type PaymentUncheckedUpdateWithoutInvoiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeChargeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PaymentUncheckedUpdateManyWithoutInvoiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeChargeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PaymentCreateManyRecordedByInput = {
   id?: string
   invoiceId: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
   method: $Enums.PaymentMethod
+  status?: $Enums.PaymentStatus
   reference?: string | null
   notes?: string | null
   idempotencyKey?: string | null
+  stripePaymentIntentId?: string | null
+  stripeCheckoutSessionId?: string | null
+  stripeCheckoutUrl?: string | null
+  stripeChargeId?: string | null
+  stripeRefundId?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: string | null
   paidAt?: Date | string
+  refundedAt?: Date | string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type PaymentUpdateWithoutRecordedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeChargeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invoice?: Prisma.InvoiceUpdateOneRequiredWithoutPaymentsNestedInput
 }
 
@@ -753,24 +1126,46 @@ export type PaymentUncheckedUpdateWithoutRecordedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceId?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeChargeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PaymentUncheckedUpdateManyWithoutRecordedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceId?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCheckoutUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeChargeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeRefundId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paidAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -779,13 +1174,24 @@ export type PaymentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   id?: boolean
   invoiceId?: boolean
   amount?: boolean
+  currency?: boolean
   method?: boolean
+  status?: boolean
   reference?: boolean
   notes?: boolean
   idempotencyKey?: boolean
+  stripePaymentIntentId?: boolean
+  stripeCheckoutSessionId?: boolean
+  stripeCheckoutUrl?: boolean
+  stripeChargeId?: boolean
+  stripeRefundId?: boolean
+  refundedAmount?: boolean
+  failureReason?: boolean
   recordedById?: boolean
   paidAt?: boolean
+  refundedAt?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   invoice?: boolean | Prisma.InvoiceDefaultArgs<ExtArgs>
   recordedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["payment"]>
@@ -794,13 +1200,24 @@ export type PaymentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   invoiceId?: boolean
   amount?: boolean
+  currency?: boolean
   method?: boolean
+  status?: boolean
   reference?: boolean
   notes?: boolean
   idempotencyKey?: boolean
+  stripePaymentIntentId?: boolean
+  stripeCheckoutSessionId?: boolean
+  stripeCheckoutUrl?: boolean
+  stripeChargeId?: boolean
+  stripeRefundId?: boolean
+  refundedAmount?: boolean
+  failureReason?: boolean
   recordedById?: boolean
   paidAt?: boolean
+  refundedAt?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   invoice?: boolean | Prisma.InvoiceDefaultArgs<ExtArgs>
   recordedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["payment"]>
@@ -809,13 +1226,24 @@ export type PaymentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   invoiceId?: boolean
   amount?: boolean
+  currency?: boolean
   method?: boolean
+  status?: boolean
   reference?: boolean
   notes?: boolean
   idempotencyKey?: boolean
+  stripePaymentIntentId?: boolean
+  stripeCheckoutSessionId?: boolean
+  stripeCheckoutUrl?: boolean
+  stripeChargeId?: boolean
+  stripeRefundId?: boolean
+  refundedAmount?: boolean
+  failureReason?: boolean
   recordedById?: boolean
   paidAt?: boolean
+  refundedAt?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   invoice?: boolean | Prisma.InvoiceDefaultArgs<ExtArgs>
   recordedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["payment"]>
@@ -824,16 +1252,27 @@ export type PaymentSelectScalar = {
   id?: boolean
   invoiceId?: boolean
   amount?: boolean
+  currency?: boolean
   method?: boolean
+  status?: boolean
   reference?: boolean
   notes?: boolean
   idempotencyKey?: boolean
+  stripePaymentIntentId?: boolean
+  stripeCheckoutSessionId?: boolean
+  stripeCheckoutUrl?: boolean
+  stripeChargeId?: boolean
+  stripeRefundId?: boolean
+  refundedAmount?: boolean
+  failureReason?: boolean
   recordedById?: boolean
   paidAt?: boolean
+  refundedAt?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type PaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "invoiceId" | "amount" | "method" | "reference" | "notes" | "idempotencyKey" | "recordedById" | "paidAt" | "createdAt", ExtArgs["result"]["payment"]>
+export type PaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "invoiceId" | "amount" | "currency" | "method" | "status" | "reference" | "notes" | "idempotencyKey" | "stripePaymentIntentId" | "stripeCheckoutSessionId" | "stripeCheckoutUrl" | "stripeChargeId" | "stripeRefundId" | "refundedAmount" | "failureReason" | "recordedById" | "paidAt" | "refundedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["payment"]>
 export type PaymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   invoice?: boolean | Prisma.InvoiceDefaultArgs<ExtArgs>
   recordedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -857,13 +1296,24 @@ export type $PaymentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: string
     invoiceId: string
     amount: runtime.Decimal
+    currency: string
     method: $Enums.PaymentMethod
+    status: $Enums.PaymentStatus
     reference: string | null
     notes: string | null
     idempotencyKey: string | null
+    stripePaymentIntentId: string | null
+    stripeCheckoutSessionId: string | null
+    stripeCheckoutUrl: string | null
+    stripeChargeId: string | null
+    stripeRefundId: string | null
+    refundedAmount: runtime.Decimal
+    failureReason: string | null
     recordedById: string
     paidAt: Date
+    refundedAt: Date | null
     createdAt: Date
+    updatedAt: Date
   }, ExtArgs["result"]["payment"]>
   composites: {}
 }
@@ -1292,13 +1742,24 @@ export interface PaymentFieldRefs {
   readonly id: Prisma.FieldRef<"Payment", 'String'>
   readonly invoiceId: Prisma.FieldRef<"Payment", 'String'>
   readonly amount: Prisma.FieldRef<"Payment", 'Decimal'>
+  readonly currency: Prisma.FieldRef<"Payment", 'String'>
   readonly method: Prisma.FieldRef<"Payment", 'PaymentMethod'>
+  readonly status: Prisma.FieldRef<"Payment", 'PaymentStatus'>
   readonly reference: Prisma.FieldRef<"Payment", 'String'>
   readonly notes: Prisma.FieldRef<"Payment", 'String'>
   readonly idempotencyKey: Prisma.FieldRef<"Payment", 'String'>
+  readonly stripePaymentIntentId: Prisma.FieldRef<"Payment", 'String'>
+  readonly stripeCheckoutSessionId: Prisma.FieldRef<"Payment", 'String'>
+  readonly stripeCheckoutUrl: Prisma.FieldRef<"Payment", 'String'>
+  readonly stripeChargeId: Prisma.FieldRef<"Payment", 'String'>
+  readonly stripeRefundId: Prisma.FieldRef<"Payment", 'String'>
+  readonly refundedAmount: Prisma.FieldRef<"Payment", 'Decimal'>
+  readonly failureReason: Prisma.FieldRef<"Payment", 'String'>
   readonly recordedById: Prisma.FieldRef<"Payment", 'String'>
   readonly paidAt: Prisma.FieldRef<"Payment", 'DateTime'>
+  readonly refundedAt: Prisma.FieldRef<"Payment", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Payment", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Payment", 'DateTime'>
 }
     
 

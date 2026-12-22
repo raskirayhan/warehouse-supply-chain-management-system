@@ -1,7 +1,10 @@
 ﻿import "dotenv/config";
+import { createServer } from "node:http";
 import config from "./app/config/index.js";
+import { startCronJobs } from "./app/lib/cron.js";
 import { prisma } from "./app/lib/prisma.js";
 import { redisClient } from "./app/lib/redis.js";
+import { initSocket } from "./app/lib/socket.js";
 import app from "./app.js";
 
 const PORT = config.port;
@@ -13,7 +16,11 @@ const main = async () => {
 		await redisClient.connect();
 		console.log("Redis connected successfully.");
 
-		app.listen(PORT, () => {
+		const server = createServer(app);
+		initSocket(server);
+		startCronJobs();
+
+		server.listen(PORT, () => {
 			console.log(`Server running on http://localhost:${PORT}`);
 		});
 	} catch (error) {
