@@ -62,6 +62,28 @@ const paymentListInclude = {
 const roundMoney = (value: number) =>
 	Math.round((Number(value) + Number.EPSILON) * 100) / 100;
 
+const getAllowedFrontendUrl = (value: string) => {
+	try {
+		return new URL(value).origin;
+	} catch {
+		return null;
+	}
+};
+
+const validateRedirectUrl = (value: string) => {
+	const allowedOrigin = getAllowedFrontendUrl(config.frontend_url);
+	const redirect = new URL(value);
+
+	if (!allowedOrigin || redirect.origin !== allowedOrigin) {
+		throw new AppError(
+			httpStatus.BAD_REQUEST,
+			"Payment redirect URL must use the configured frontend origin",
+		);
+	}
+
+	return value;
+};
+
 const amountOf = (value: Prisma.Decimal | number | string | null | undefined) =>
 	Number(value ?? 0);
 
@@ -477,6 +499,9 @@ const createStripeCheckout = async (
 		payload.cancelUrl ??
 		`${config.frontend_url}/invoices/${invoice.id}?payment=cancelled`;
 
+	const safeSuccessUrl = validateRedirectUrl(successUrl);
+	const safeCancelUrl = validateRedirectUrl(cancelUrl);
+
 	try {
 		const session = await getStripe().checkout.sessions.create(
 			{
@@ -496,8 +521,8 @@ const createStripeCheckout = async (
 						quantity: 1,
 					},
 				],
-				success_url: successUrl,
-				cancel_url: cancelUrl,
+				success_url: safeSuccessUrl,
+				cancel_url: safeCancelUrl,
 				metadata,
 				payment_intent_data: { metadata },
 			},

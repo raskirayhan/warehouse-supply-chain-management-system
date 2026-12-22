@@ -9,7 +9,7 @@ const seedAdmin = async () => {
 	const email = (
 		process.env.ADMIN_EMAIL?.trim() || "admin@stockflow.local"
 	).toLowerCase();
-	const password = process.env.ADMIN_PASSWORD || "Admin@12345";
+	const password = process.env.ADMIN_PASSWORD;
 
 	const existingAdmin = await prisma.user.findFirst({
 		where: { role: UserRole.ADMIN },
@@ -27,6 +27,14 @@ const seedAdmin = async () => {
 	if (existingEmail) {
 		console.log(`A user with email ${email} already exists; skipping seed.`);
 		return;
+	}
+
+	if (!password) {
+		throw new Error(
+			process.env.NODE_ENV === "production"
+				? "ADMIN_PASSWORD must be set when NODE_ENV=production"
+				: "ADMIN_PASSWORD must be set to seed the first admin",
+		);
 	}
 
 	const passwordHash = await bcrypt.hash(password, config.bcrypt_salt_rounds);
