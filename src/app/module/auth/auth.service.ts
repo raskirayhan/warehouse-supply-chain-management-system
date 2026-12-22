@@ -183,7 +183,7 @@ const refreshToken = async (token: string | undefined) => {
 		throw new AppError(httpStatus.UNAUTHORIZED, "Refresh token is missing");
 	}
 
-	const userId = await redisClient.get(`${REFRESH_PREFIX}${token}`);
+	const userId = await redisClient.getDel(`${REFRESH_PREFIX}${token}`);
 
 	if (!userId) {
 		throw new AppError(
@@ -192,7 +192,6 @@ const refreshToken = async (token: string | undefined) => {
 		);
 	}
 
-	await redisClient.del(`${REFRESH_PREFIX}${token}`);
 	await redisClient.sRem(`${USER_REFRESH_PREFIX}${userId}`, token);
 
 	const user = await prisma.user.findUnique({ where: { id: userId } });
